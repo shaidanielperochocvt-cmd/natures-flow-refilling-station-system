@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+/app/config.local.php
+/database/local-dump.sql

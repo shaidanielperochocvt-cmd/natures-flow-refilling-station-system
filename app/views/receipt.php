@@ -1,0 +1,10 @@
+<?php
+require_role('Customer');
+$paymentId=(int)($_GET['id']??0);
+$stmt=db()->prepare("SELECT p.*,o.order_id,o.total_amount,o.order_type,u.full_name,u.mobile_number FROM payments p JOIN orders o ON o.order_id=p.order_id JOIN users u ON u.user_id=o.customer_id WHERE p.payment_id=? AND o.customer_id=? AND p.status='Verified'");
+$stmt->execute([$paymentId,$user['user_id']]);
+$receipt=$stmt->fetch();
+if (!$receipt) { http_response_code(404); echo '<div class="panel">Verified receipt not found.</div>'; return; }
+?>
+<div class="welcome-row no-print"><div><p class="eyebrow">PAYMENT RECEIPT</p><h2>Receipt #<?= (int)$receipt['payment_id'] ?></h2><p class="muted">This is a verified payment record.</p></div><button class="btn outline" onclick="window.print()">Print receipt ↗</button></div>
+<section class="panel receipt-panel"><div class="receipt-head"><div class="brand-mark">NF</div><div><h2>Nature's Flow</h2><p>Water Refilling Station · Pasong Buaya, Imus City</p></div><span class="badge success">VERIFIED</span></div><div class="receipt-divider"></div><div class="receipt-details"><div><small>Receipt number</small><strong>#<?= (int)$receipt['payment_id'] ?></strong></div><div><small>Payment date</small><strong><?= e(date('M d, Y h:i A',strtotime($receipt['paid_at']))) ?></strong></div><div><small>Customer</small><strong><?= e($receipt['full_name']) ?></strong></div><div><small>Mobile</small><strong><?= e($receipt['mobile_number']) ?></strong></div><div><small>Order</small><strong>#<?= (int)$receipt['order_id'] ?> · <?= e($receipt['order_type']) ?></strong></div><div><small>Payment method</small><strong><?= e($receipt['method']) ?></strong></div><div><small>GCash reference</small><strong><?= e($receipt['reference_no'] ?: 'Not applicable') ?></strong></div><div><small>Order total</small><strong><?= money($receipt['total_amount']) ?></strong></div></div><div class="receipt-total"><span>Amount received</span><strong><?= money($receipt['amount']) ?></strong></div><p class="receipt-thanks">Thank you for choosing Nature's Flow.</p></section>
