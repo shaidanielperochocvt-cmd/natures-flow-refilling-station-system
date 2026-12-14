@@ -1,6 +1,6 @@
 # Nature's Flow Water Refilling Station
 
-A web-based order and delivery management system made with **core PHP** and MySQL. It follows the student's System Analysis and Design SRS for Nature's Flow Water Refilling Station in Pasong Buaya, Imus City.
+A web-based order and delivery management system made with **core PHP** and MySQL. It follows my System Analysis and Design SRS for Nature's Flow Water Refilling Station in Pasong Buaya, Imus City.
 
 ## Main user roles
 
@@ -98,17 +98,14 @@ The product order form in `app/views/products.php` collects item quantities and 
 7. Record a cash payment, then test borrowed and returned container records.
 8. Review the administrator reports and test the Print / Save PDF button.
 
-## GitHub publishing
+## GitHub Repository
 
-The repository has not been published from this environment because a GitHub account/repository connection was not provided. To publish the project, create a new empty GitHub repository, then run these commands from the project folder (replace the URL with your own repository URL):
+The source code of the Nature's Flow Water Refilling Station System is published on GitHub.
 
-```bash
-git init
-git add .
-git commit -m "Initial Nature's Flow PHP application"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/natures-flow-water-refilling.git
-git push -u origin main
-```
+**Repository Link:**
 
-Paste the repository URL shown by GitHub in the final section of the submitted documentation.
+https://github.com/shaidanielperochocvt-cmd/natures-flow-refilling-station-system
+
+The repository contains the PHP source code, database structure, sample data script, documentation, and website assets.
+
+This project uses core PHP for server-side processing without using an external PHP framework.
